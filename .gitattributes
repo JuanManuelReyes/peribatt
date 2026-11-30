@@ -1,0 +1,3 @@
+# LF everywhere (rustfmt.toml uses newline_style = "Unix"), whatever core.autocrlf says.
+* text=auto eol=lf
+*.png binary

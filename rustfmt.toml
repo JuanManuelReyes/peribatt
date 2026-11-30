@@ -1,0 +1,3 @@
+# Default rustfmt style (what most Rust contributors expect), LF line endings on every OS.
+edition = "2024"
+newline_style = "Unix"

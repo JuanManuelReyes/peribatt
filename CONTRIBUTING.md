@@ -1,0 +1,34 @@
+# Contributing to peribatt
+
+Thanks for helping. The short version:
+
+1. Read [AGENTS.md](AGENTS.md). It holds every rule a change must follow, for people and AI
+   coding tools alike: architecture, the provider contract, Rust rules, the efficiency budget
+   and testing.
+2. Keep each change small and focused on one thing.
+3. Run the checks before you send it:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\check.ps1
+   ```
+
+   On Linux or macOS: `sh scripts/check.sh`.
+4. In the description, say what you verified and how: which OS, which device, or "not run on
+   hardware".
+
+## Reporting a device
+
+The most useful contribution right now is data from devices nobody has tested yet. Run
+`peribatt-cli --json`, then open an issue with:
+
+- the output,
+- the device model and how it is connected (receiver, cable, Bluetooth),
+- the battery level the vendor's app shows at the same moment.
+
+Never send commands to a device yourself to "try" a protocol unless you know they are
+read-only. See AGENTS.md, section 3.
+
+## License
+
+By contributing you agree that your contribution is dual licensed under the MIT and
+Apache-2.0 licenses, as described in the README, without any additional terms or conditions.

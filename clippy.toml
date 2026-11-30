@@ -1,0 +1,5 @@
+# `unwrap()` / `expect()` are fine in tests; production code must handle the error (see AGENTS.md).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+# Product names that `doc_markdown` would otherwise ask to put in backticks ("..": keep defaults).
+doc-valid-idents = ["NuPhy", "OpenRazer", "IOKit", "TrafficMonitor", ".."]

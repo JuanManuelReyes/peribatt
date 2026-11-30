@@ -1,0 +1,46 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/i18n", "crates/cli", "crates/windows"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+# let-chains (`if let … && let …`) need 1.88.
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+peribatt-core = { path = "crates/core" }
+peribatt-i18n = { path = "crates/i18n" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+# Lint policy (see AGENTS.md). Builds only warn; `scripts/check` turns every warning into an error.
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# Every `unsafe` block must say why it is sound.
+undocumented_unsafe_blocks = "warn"
+# Silence a lint locally with `#[expect(clippy::…, reason = "…")]`, never with a bare `#[allow]`.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+unwrap_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+# Pedantic lints that add noise without catching bugs in this project.
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

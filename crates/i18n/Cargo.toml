@@ -1,0 +1,17 @@
+[package]
+name = "peribatt-i18n"
+description = "User-facing text of peribatt's front-ends (English, Spanish)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+peribatt-core.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Globalization"] }
+
+[lints]
+workspace = true

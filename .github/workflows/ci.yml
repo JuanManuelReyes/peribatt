@@ -1,0 +1,30 @@
+# Runs the same gates as scripts/check on every push and pull request.
+# Windows builds everything; Linux checks that the cross-platform crates (core, cli) build and pass.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup component add rustfmt clippy
+      - run: powershell -ExecutionPolicy Bypass -File scripts/check.ps1
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # hidapi's hidraw backend links against libudev.
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev
+      - run: rustup component add rustfmt clippy
+      - run: sh scripts/check.sh
