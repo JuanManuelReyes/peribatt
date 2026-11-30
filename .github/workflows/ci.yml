@@ -1,9 +1,13 @@
-# Runs the same gates as scripts/check on every push and pull request.
-# Windows builds everything; Linux checks that the cross-platform crates (core, cli) build and pass.
+# Runs the same gates as scripts/check on every pull request and on main, on Windows, Linux and
+# macOS (Windows builds everything; Linux and macOS check the cross-platform crates: core, i18n,
+# cli). Each job also builds and packages the release archive exactly as release.yml does,
+# without publishing it, so a pull request proves the next release can be built. On pull
+# requests, `version` makes sure the version can be released.
 name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -19,6 +23,10 @@ jobs:
       - uses: actions/checkout@v7
       - run: rustup component add rustfmt clippy
       - run: powershell -ExecutionPolicy Bypass -File scripts/check.ps1
+      - run: cargo build --release --locked --workspace
+      - name: Package (dry run)
+        shell: bash
+        run: pwsh -File scripts/package.ps1 -Version "$(sh scripts/check-version.sh --print)" -Target windows-x64
 
   linux:
     runs-on: ubuntu-latest
@@ -28,3 +36,26 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libudev-dev
       - run: rustup component add rustfmt clippy
       - run: sh scripts/check.sh
+      - run: cargo build --release --locked --workspace
+      - name: Package (dry run)
+        run: sh scripts/package.sh "$(sh scripts/check-version.sh --print)" linux-x64
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup component add rustfmt clippy
+      - run: sh scripts/check.sh
+      - run: cargo build --release --locked --workspace
+      - name: Package (dry run)
+        run: sh scripts/package.sh "$(sh scripts/check-version.sh --print)" macos-arm64
+
+  # Every merge to main publishes vX.Y.Z (release.yml), so the version must be new.
+  version:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh scripts/check-version.sh
