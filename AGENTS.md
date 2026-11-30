@@ -36,6 +36,8 @@ A change is done only when all of this is true:
 3. Docs match behaviour: module `//!` docs, `README.md`, config comments, CLI `--help`.
 4. You state what you verified and how: on which OS, with which device, or "not run on
    hardware". Never claim a device works if you did not see a real reading.
+5. It lives on its own branch with a pull request, and the version is bumped (section 10).
+   Nothing reaches `main` any other way.
 
 Never make the checks pass by weakening them: no deleting or `#[ignore]`-ing tests, no
 removing lints, no bare `#[allow]`. A lint that is wrong for one spot gets
@@ -200,8 +202,30 @@ $p = Get-Process peribatt; $c0 = $p.TotalProcessorTime; Start-Sleep 120; $p.Refr
   devices and taskbar.
 - Before you say you are done, run the check script and report its result. Also list
   anything you could not verify.
+- Never commit to `main`, never merge a pull request and never approve one. Open the pull
+  request and stop: the maintainer reviews and merges (section 10).
 
-## 10. Known deviations (do not copy these)
+## 10. Branches, pull requests and releases
+
+- **`main` only changes through pull requests.** Every change, however small, goes on a new
+  branch named `type/short-description` (`feat/…`, `fix/…`, `docs/…`, `ci/…`,
+  `refactor/…`) and is proposed as a pull request. `main` is protected: no direct pushes,
+  no force pushes, and the CI must pass before merging.
+- **Only the maintainer merges.** Merging is the approval. Contributors and AI agents open
+  the pull request, answer review comments and push fixes to the same branch; they never
+  merge.
+- **A pull request describes itself:** what changed and why, how it was verified (OS,
+  device, check script), and what was not verified.
+- **Every merge to `main` publishes a release.** `.github/workflows/release.yml` builds and
+  publishes `vX.Y.Z` with the Windows widget and CLI (zip) and the CLI for Linux and macOS
+  (tar.gz), each with a SHA-256 file.
+- **So every pull request bumps the version**, in `[workspace.package]` of `Cargo.toml` and
+  in `assemblyIdentity version` of `crates/windows/peribatt.exe.manifest` (same number plus
+  `.0`). The CI job `version` (`scripts/check-version.sh`) fails if the version is already
+  released or the two numbers differ. Before 1.0: bump the patch for fixes, docs and CI;
+  bump the minor for features or behaviour changes.
+
+## 11. Known deviations (do not copy these)
 
 The current code does not meet every rule yet. These items are being fixed. Do not use them
 as examples, and remove each one from this list when it is fixed:

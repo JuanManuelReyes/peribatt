@@ -41,6 +41,21 @@ language (English and Spanish so far); set `language` in the settings to force o
 Each provider has been verified with one device on one PC. Reports from other devices are
 welcome, especially from people who own a Razer or Logitech device that is not listed.
 
+## Install
+
+Download the latest version from the
+[Releases page](https://github.com/JuanManuelReyes/peribatt/releases/latest). Every change
+merged into `main` publishes a new release automatically.
+
+**Windows** (the taskbar widget): download `peribatt-X.Y.Z-windows-x64.zip`, extract it to a
+fixed folder such as `%LOCALAPPDATA%\Programs\peribatt`, and run `peribatt.exe`. Then click the
+widget and choose "Start with Windows". The executables are not code-signed yet, so Windows
+SmartScreen may warn the first time; choose "More info" → "Run anyway" if you trust the
+download. Each file has a `.sha256` next to it to check it was not altered.
+
+**Linux and macOS** (command line only): download `peribatt-cli-X.Y.Z-linux-x64.tar.gz` or
+`peribatt-cli-X.Y.Z-macos-arm64.tar.gz`, extract it and run `peribatt-cli`.
+
 ## Command line
 
 `peribatt-cli` prints one line per device, on Windows, Linux or macOS:
@@ -56,7 +71,7 @@ custom module on Linux):
 peribatt-cli --json
 ```
 
-## Build and install (Windows)
+## Build from source (Windows)
 
 ```powershell
 cargo build --release
