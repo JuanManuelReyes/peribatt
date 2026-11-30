@@ -99,9 +99,9 @@ The folder is `%APPDATA%\peribatt` on Windows, `~/.config/peribatt` on Linux and
 | `crates/windows` | `peribatt` | Taskbar widget, tray icons, menu, alerts, autostart | Windows (a notice elsewhere) |
 | `crates/cli` | `peribatt-cli` | Text and JSON output | Windows, Linux, macOS |
 
-On Linux the core and `peribatt-cli` are expected to build, but they have not been tested yet.
-They need access to `/dev/hidraw*` (a udev rule), and the Logitech provider is off because G HUB
-does not exist there.
+On Linux the core and `peribatt-cli` build and pass the checks in CI (Ubuntu), but they have
+not been tried with real devices yet. They need access to `/dev/hidraw*` (a udev rule), and the
+Logitech provider is off because G HUB does not exist there.
 
 ## Contributing
 
