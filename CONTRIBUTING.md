@@ -5,12 +5,12 @@ Thanks for helping. The short version:
 1. Read [AGENTS.md](AGENTS.md). It holds every rule a change must follow, for people and AI
    coding tools alike: architecture, the provider contract, Rust rules, the efficiency budget,
    testing, and the branch and release rules.
-2. Work on a new branch (`fix/…`, `feat/…`, `docs/…`) and keep the change small and focused
-   on one thing. `main` only changes through pull requests, and only the maintainer merges.
-3. Bump the version: in `Cargo.toml` (`[workspace.package]`) and in
-   `crates/windows/peribatt.exe.manifest`. Every merge publishes a release, so each pull
-   request needs a version that has not been released yet. Bump the patch for fixes, docs and
-   CI, the minor for features.
+2. Work on a new branch named after the kind of change (`fix/…`, `feat/…`, `docs/…`; the full
+   list is in AGENTS.md, section 10) and keep the change small and focused on one thing.
+   `main` only changes through pull requests, and only the maintainer merges.
+3. Bump the version with `sh scripts/bump-version.sh`. Every merge publishes a release, and
+   the branch type decides the new number: fixes, CI, chores and docs raise the last number,
+   features the middle one, and `release/` branches the first one.
 4. Run the checks before you send it:
 
    ```powershell

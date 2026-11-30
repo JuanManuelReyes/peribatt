@@ -208,9 +208,8 @@ $p = Get-Process peribatt; $c0 = $p.TotalProcessorTime; Start-Sleep 120; $p.Refr
 ## 10. Branches, pull requests and releases
 
 - **`main` only changes through pull requests.** Every change, however small, goes on a new
-  branch named `type/short-description` (`feat/…`, `fix/…`, `docs/…`, `ci/…`,
-  `refactor/…`) and is proposed as a pull request. `main` is protected: no direct pushes,
-  no force pushes, and the CI must pass before merging.
+  branch named `type/short-description` and is proposed as a pull request. `main` is
+  protected: no direct pushes, no force pushes, and the CI must pass before merging.
 - **Only the maintainer merges.** Merging is the approval. Contributors and AI agents open
   the pull request, answer review comments and push fixes to the same branch; they never
   merge.
@@ -219,11 +218,20 @@ $p = Get-Process peribatt; $c0 = $p.TotalProcessorTime; Start-Sleep 120; $p.Refr
 - **Every merge to `main` publishes a release.** `.github/workflows/release.yml` builds and
   publishes `vX.Y.Z` with the Windows widget and CLI (zip) and the CLI for Linux and macOS
   (tar.gz), each with a SHA-256 file.
-- **So every pull request bumps the version**, in `[workspace.package]` of `Cargo.toml` and
-  in `assemblyIdentity version` of `crates/windows/peribatt.exe.manifest` (same number plus
-  `.0`). The CI job `version` (`scripts/check-version.sh`) fails if the version is already
-  released or the two numbers differ. Before 1.0: bump the patch for fixes, docs and CI;
-  bump the minor for features or behaviour changes.
+- **So every pull request bumps the version, and the branch type decides which number**,
+  counting from the latest release:
+
+  | Branch type | Number that goes up | Example |
+  |---|---|---|
+  | `fix/`, `ci/`, `chore/`, `docs/`, `refactor/`, `perf/`, `test/`, `build/` | last (patch) | 0.2.0 → 0.2.1 |
+  | `feat/` | middle (minor) | 0.2.1 → 0.3.0 |
+  | `release/` | first (major) | 0.3.0 → 1.0.0 |
+
+  Run `sh scripts/bump-version.sh` once on the branch: it writes the right version to
+  `Cargo.toml` (`[workspace.package]`), `crates/windows/peribatt.exe.manifest` (same number
+  plus `.0`) and `Cargo.lock`. The CI job `version` (`scripts/check-version.sh`) fails if
+  the version does not match the branch type, or if the two files disagree. A branch whose
+  name has no known type fails too.
 
 ## 11. Known deviations (do not copy these)
 
