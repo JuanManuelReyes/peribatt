@@ -104,4 +104,14 @@ impl HidDevice {
     pub fn get_feature(&self, buf: &mut [u8]) -> bool {
         self.0.get_feature_report(buf).is_ok()
     }
+
+    /// Sends an output report. `buf[0]` must hold the report id.
+    pub fn write(&self, buf: &[u8]) -> bool {
+        self.0.write(buf).is_ok()
+    }
+
+    /// Reads one input report: `Some(0)` when nothing arrived within `timeout_ms`, `None` on error.
+    pub fn read_timeout(&self, buf: &mut [u8], timeout_ms: i32) -> Option<usize> {
+        self.0.read_timeout(buf, timeout_ms).ok()
+    }
 }

@@ -1,6 +1,9 @@
 //! Battery providers, one per vendor / protocol.
 
+#[cfg(target_os = "linux")]
+mod bluetooth;
 mod logitech;
+mod logitech_hidpp;
 mod nuphy;
 mod razer;
 
@@ -23,8 +26,21 @@ pub fn build(cfg: &Config) -> Vec<Box<dyn Provider>> {
             secs(cfg.logitech.interval_secs),
         )));
     }
+    // On Windows and macOS G HUB already reports the same headset.
+    let ghub_active = cfg.logitech.enabled && cfg!(any(windows, target_os = "macos"));
+    if cfg.logitech_hidpp.enabled && !ghub_active {
+        out.push(Box::new(logitech_hidpp::LogitechHidpp::new(secs(
+            cfg.logitech_hidpp.interval_secs,
+        ))));
+    }
     if cfg.nuphy.enabled {
         out.push(Box::new(nuphy::NuPhy::new(secs(cfg.nuphy.interval_secs))));
+    }
+    #[cfg(target_os = "linux")]
+    if cfg.bluetooth.enabled {
+        out.push(Box::new(bluetooth::Bluetooth::new(secs(
+            cfg.bluetooth.interval_secs,
+        ))));
     }
     out
 }

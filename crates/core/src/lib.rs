@@ -2,7 +2,7 @@
 //!
 //! - [`model`]: the shared data types ([`model::Reading`], [`model::Status`]) and the
 //!   [`model::Provider`] trait every device integration implements.
-//! - [`providers`]: one provider per vendor / protocol (Razer, Logitech G HUB, NuPhy).
+//! - [`providers`]: one provider per vendor / protocol (Razer, Logitech G HUB, Logitech HID++, NuPhy, Bluetooth through BlueZ on Linux).
 //! - [`hid`]: cross-platform HID access (hidapi: hid.dll on Windows, hidraw on Linux, IOKit on macOS).
 //! - [`config`]: user configuration (`config.toml`) and the app data folder.
 //! - [`logger`]: small append-only log file.

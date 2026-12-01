@@ -2,4 +2,4 @@
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true
 # Product names that `doc_markdown` would otherwise ask to put in backticks ("..": keep defaults).
-doc-valid-idents = ["NuPhy", "OpenRazer", "IOKit", "TrafficMonitor", ".."]
+doc-valid-idents = ["NuPhy", "OpenRazer", "IOKit", "TrafficMonitor", "BlueZ", "UPower", "HeadsetControl", ".."]

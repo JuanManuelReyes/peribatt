@@ -36,7 +36,9 @@ language (English and Spanish so far); set `language` in the settings to force o
 |---|---|---|
 | `razer` | Razer HID feature report (OpenRazer protocol), straight to the receiver | Mouse Dock Pro (1532:00A4), with Synapse 4 running |
 | `logitech` | Logitech G HUB's local API (`ws://127.0.0.1:9010`); G HUB must be running | PRO X Wireless Gaming Headset |
+| `logitech_hidpp` | HID++ 2.0 ADC measurement (feature 0x1F20), straight to the USB dongle; no G HUB needed. On Windows and macOS it stays off while `logitech` is enabled | G733 (046D:0AFE), on Linux |
 | `nuphy` | Presence only (off by default): the Halo75 V1 does not expose its battery, see `crates/core/src/providers/nuphy.rs` | Halo75 V1 |
+| `bluetooth` | BlueZ over D-Bus (standard Bluetooth Battery Service). Linux only; no charging state | Razer Basilisk V3 Pro over Bluetooth, on Linux |
 
 Each provider has been verified with one device on one PC. Reports from other devices are
 welcome, especially from people who own a Razer or Logitech device that is not listed.
@@ -99,9 +101,23 @@ The folder is `%APPDATA%\peribatt` on Windows, `~/.config/peribatt` on Linux and
 | `crates/windows` | `peribatt` | Taskbar widget, tray icons, menu, alerts, autostart | Windows (a notice elsewhere) |
 | `crates/cli` | `peribatt-cli` | Text and JSON output | Windows, Linux, macOS |
 
-On Linux the core and `peribatt-cli` build and pass the checks in CI (Ubuntu), but they have
-not been tried with real devices yet. They need access to `/dev/hidraw*` (a udev rule), and the
-Logitech provider is off because G HUB does not exist there.
+On Linux the core and `peribatt-cli` build and pass the checks in CI (Ubuntu). Building needs
+`libudev-dev` and `libdbus-1-dev`. On real devices (Kubuntu, 2026-12-01), `logitech_hidpp` read
+a G733 headset and `bluetooth` a Razer Basilisk V3 Pro. The G HUB provider is off there, since
+G HUB does not exist on Linux; `logitech_hidpp` reads the headset directly.
+
+Bluetooth devices need nothing else. HID devices need read and write access to their
+`/dev/hidraw*` node, for example with `/etc/udev/rules.d/70-peribatt.rules` holding one line
+per device:
+
+```
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1532", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="0256|024f", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0afe", TAG+="uaccess"
+```
+
+(Razer, NuPhy Halo75, Logitech G733), then
+`sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=hidraw`.
 
 ## Contributing
 

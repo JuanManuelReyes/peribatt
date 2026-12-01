@@ -41,6 +41,19 @@ enabled = true
 interval_secs = 60
 url = "ws://127.0.0.1:9010"
 
+[logitech_hidpp]
+# Logitech headsets straight through their USB dongle (HID++), without G HUB. Verified with
+# the G733. On Windows and macOS it stays off while [logitech] (G HUB) is enabled, so the
+# headset is not shown twice.
+enabled = true
+interval_secs = 60
+
+[bluetooth]
+# Linux only: the battery BlueZ reads from Bluetooth devices (standard Battery Service).
+# It cannot tell whether the device is charging.
+enabled = true
+interval_secs = 60
+
 [nuphy]
 # NuPhy Halo75 V1. Its battery cannot be read: when enabled, the keyboard shows "?" and a
 # bolt while plugged in, and the time since it was last unplugged otherwise. Plugging and
@@ -55,6 +68,8 @@ pub struct Config {
     pub general: General,
     pub razer: ProviderCfg,
     pub logitech: LogitechCfg,
+    pub logitech_hidpp: ProviderCfg,
+    pub bluetooth: ProviderCfg,
     pub nuphy: ProviderCfg,
 }
 
@@ -96,6 +111,8 @@ impl Default for Config {
                 interval_secs: 60,
             },
             logitech: LogitechCfg::default(),
+            logitech_hidpp: ProviderCfg::default(),
+            bluetooth: ProviderCfg::default(),
             nuphy: ProviderCfg {
                 enabled: false,
                 interval_secs: 60,
