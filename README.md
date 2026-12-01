@@ -73,6 +73,24 @@ custom module on Linux):
 peribatt-cli --json
 ```
 
+## KDE Plasma panel (Linux)
+
+`linux/plasma/peribatt` is a Plasma 6 panel widget that draws every device the way the Windows
+widget does (glyph, battery, color, bolt), from `peribatt-cli --json` run once a minute. A
+device that stops answering keeps its last reading, dimmed, for an hour. Click it for the list
+with names and any provider error; right-click → "Refresh now".
+
+```sh
+cargo install --path crates/cli --root ~/.local   # peribatt-cli must be on the session's PATH
+kpackagetool6 -t Plasma/Applet -i linux/plasma/peribatt
+```
+
+Then add "peribatt" to the panel (right-click the panel → Add Widgets). Update with
+`kpackagetool6 -t Plasma/Applet -u linux/plasma/peribatt`, remove with
+`kpackagetool6 -t Plasma/Applet -r io.github.peribatt`. The command, interval and color
+thresholds are widget settings (`contents/config/main.xml`); the thresholds do not read
+`config.toml`.
+
 ## Build from source (Windows)
 
 ```powershell
@@ -115,6 +133,7 @@ The folder is `%APPDATA%\peribatt` on Windows, `~/.config/peribatt` on Linux and
 | `crates/i18n` | `peribatt-i18n` | User-facing text (English, Spanish) | Windows, Linux, macOS |
 | `crates/windows` | `peribatt` | Taskbar widget, tray icons, menu, alerts, autostart | Windows (a notice elsewhere) |
 | `crates/cli` | `peribatt-cli` | Text and JSON output | Windows, Linux, macOS |
+| `linux/plasma` | `io.github.peribatt` | KDE Plasma 6 panel widget (QML) on top of `peribatt-cli --json` | Linux |
 
 On Linux the core and `peribatt-cli` build and pass the checks in CI (Ubuntu). Building needs
 `libudev-dev` and `libdbus-1-dev`. On real devices (Kubuntu, 2026-12-01), `logitech_hidpp` read
