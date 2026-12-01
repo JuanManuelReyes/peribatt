@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- peribatt-cli must be on the PATH of the Plasma session (~/.local/bin usually is). -->
+    <entry name="command" type="String">
+      <default>peribatt-cli --json</default>
+    </entry>
+    <!-- Same default as the providers' interval_secs; never below 10 s (AGENTS.md, section 5). -->
+    <entry name="intervalSecs" type="Int">
+      <default>60</default>
+      <min>10</min>
+    </entry>
+    <!-- Same defaults as low_threshold / warn_threshold in config.toml. -->
+    <entry name="lowThreshold" type="Int">
+      <default>15</default>
+    </entry>
+    <entry name="warnThreshold" type="Int">
+      <default>30</default>
+    </entry>
+  </group>
+</kcfg>

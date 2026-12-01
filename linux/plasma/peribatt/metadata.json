@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "peribatt contributors"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Battery of wireless mice, headsets and keyboards, read by peribatt-cli",
+        "Icon": "input-mouse",
+        "Id": "io.github.peribatt",
+        "License": "MIT OR Apache-2.0",
+        "Name": "peribatt",
+        "Version": "0.2.0",
+        "Website": "https://github.com/JuanManuelReyes/peribatt"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
