@@ -1,4 +1,4 @@
-// Unit tests for the Plasma widget's pure logic: node --test linux/plasma/test
+// Unit tests for the Plasma widget's pure logic: node --test linux/plasma/test/logic.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
