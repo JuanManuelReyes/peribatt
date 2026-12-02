@@ -65,9 +65,9 @@ jobs:
       VERSION: ${{ needs.prepare.outputs.version }}
     steps:
       - uses: actions/checkout@v7
-      # hidapi's hidraw backend links against libudev.
+      # hidapi's hidraw backend links against libudev; the Bluetooth provider against libdbus.
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libudev-dev
+        run: sudo apt-get update && sudo apt-get install -y libudev-dev libdbus-1-dev
       - run: cargo build --release --locked --workspace
 
       - name: Package (Windows)

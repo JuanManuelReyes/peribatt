@@ -8,4 +8,7 @@ cd "$(dirname "$0")/.."
 echo "== format";  cargo fmt --all -- --check
 echo "== clippy";  cargo clippy --workspace --all-targets -- -D warnings
 echo "== tests";   cargo test --workspace
+if command -v node >/dev/null 2>&1; then
+    echo "== plasma widget"; node --test linux/plasma/test/logic.test.mjs
+fi
 echo "All checks passed."

@@ -229,8 +229,9 @@ $p = Get-Process peribatt; $c0 = $p.TotalProcessorTime; Start-Sleep 120; $p.Refr
 
   Run `sh scripts/bump-version.sh` once on the branch: it writes the right version to
   `Cargo.toml` (`[workspace.package]`), `crates/windows/peribatt.exe.manifest` (same number
-  plus `.0`) and `Cargo.lock`. The CI job `version` (`scripts/check-version.sh`) fails if
-  the version does not match the branch type, or if the two files disagree. A branch whose
+  plus `.0`), `linux/plasma/peribatt/metadata.json` (same number) and `Cargo.lock`. The CI
+  job `version` (`scripts/check-version.sh`) fails if the version does not match the branch
+  type, or if the three files disagree. A branch whose
   name has no known type fails too.
 
 ## 11. Known deviations (do not copy these)
@@ -240,3 +241,9 @@ as examples, and remove each one from this list when it is fixed:
 
 - Provider errors are `Result<_, String>` instead of typed errors (section 4). Only
   `hid::HidError` is typed so far.
+- The KDE Plasma widget repeats the `DeviceStore` rules (store.rs) and the colors and
+  thresholds (palette.rs) in `linux/plasma/peribatt/contents/ui/logic.js`, because QML
+  cannot call Rust. A change to either must be made in both places until the CLI can stream
+  the store's view to the widget.
+- The Plasma widget's texts ("Refresh now", "No devices found yet") go through KDE's
+  `i18n()` instead of `peribatt-i18n`, and have no Spanish translation yet.

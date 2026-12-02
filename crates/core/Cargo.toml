@@ -16,5 +16,9 @@ serde_json.workspace = true
 toml = "1.2.3"
 tungstenite = "0.30.0"
 
+# BlueZ (Bluetooth battery) lives on the system D-Bus: blocking libdbus binding, no async runtime.
+[target.'cfg(target_os = "linux")'.dependencies]
+dbus = { version = "0.9.12", default-features = false }
+
 [lints]
 workspace = true

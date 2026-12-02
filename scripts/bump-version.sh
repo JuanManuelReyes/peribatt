@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 # Sets the version the current branch must carry (rules in check-version.sh) in Cargo.toml, the
-# Windows manifest and Cargo.lock. Run it once on a new branch, before opening the pull request.
+# Windows manifest, the Plasma widget's metadata.json and Cargo.lock. Run it once on a new branch, before opening the pull request.
 # Usage: sh scripts/bump-version.sh [branch]      (default: the current git branch)
 # Needs the GitHub CLI (`gh`) to find the latest release.
 set -eu
@@ -21,6 +21,7 @@ replace() {
 }
 replace "s/^version = \"$old\"$/version = \"$new\"/" Cargo.toml
 replace "s/name=\"peribatt\" version=\"$old.0\"/name=\"peribatt\" version=\"$new.0\"/" crates/windows/peribatt.exe.manifest
+replace "s/\"Version\": \"$old\"/\"Version\": \"$new\"/" linux/plasma/peribatt/metadata.json
 # Record the new version of the workspace crates in Cargo.lock (no dependency changes).
 cargo update --workspace --offline --quiet
 

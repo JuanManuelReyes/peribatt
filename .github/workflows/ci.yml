@@ -32,8 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # hidapi's hidraw backend links against libudev.
-      - run: sudo apt-get update && sudo apt-get install -y libudev-dev
+      # hidapi's hidraw backend links against libudev; the Bluetooth provider against libdbus.
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev libdbus-1-dev
       - run: rustup component add rustfmt clippy
       - run: sh scripts/check.sh
       - run: cargo build --release --locked --workspace
