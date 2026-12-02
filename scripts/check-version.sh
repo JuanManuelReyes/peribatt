@@ -10,7 +10,7 @@
 # Usage:
 #   sh scripts/check-version.sh --print            the version in Cargo.toml
 #   sh scripts/check-version.sh --next <branch>    the version that branch must carry
-#   sh scripts/check-version.sh <branch>           check Cargo.toml and the Windows manifest
+#   sh scripts/check-version.sh <branch>           check Cargo.toml, the Windows manifest and the widget
 # `--next` and the check need the GitHub CLI (`gh`) to find the latest release.
 set -eu
 cd "$(dirname "$0")/.."
@@ -70,10 +70,13 @@ check() {
     manifest=$(sed -n 's/.*name="peribatt" version="\([0-9.]*\)".*/\1/p' crates/windows/peribatt.exe.manifest)
     [ "$manifest" = "$version.0" ] ||
         fail "crates/windows/peribatt.exe.manifest says $manifest; it must be $version.0 to match Cargo.toml"
+    widget=$(sed -n 's/.*"Version": "\([0-9.]*\)".*/\1/p' linux/plasma/peribatt/metadata.json)
+    [ "$widget" = "$version" ] ||
+        fail "linux/plasma/peribatt/metadata.json says $widget; it must be $version to match Cargo.toml"
     want=$(expected "$1")
     [ "$version" = "$want" ] ||
         fail "a '${1%%/*}' branch must carry version $want (latest release: v$(latest_release)), but Cargo.toml says $version. Run: sh scripts/bump-version.sh"
-    echo "version $version: right for a '${1%%/*}' change, manifest matches"
+    echo "version $version: right for a '${1%%/*}' change, manifest and widget match"
 }
 
 case "${1:-}" in

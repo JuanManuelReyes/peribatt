@@ -150,7 +150,7 @@ SUBSYSTEM=="hidraw", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="0256|024f", TAG
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0afe", TAG+="uaccess"
 ```
 
-(Razer, NuPhy Halo75, Logitech G733), then
+The lines are for Razer, the NuPhy Halo75 and the Logitech G733. Load the rule with
 `sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=hidraw`.
 
 ## Contributing
